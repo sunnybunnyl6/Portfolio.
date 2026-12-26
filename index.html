@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clover Creative ✿ Kiwi's Digital Desk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP DESKTOP OS BAR -->
+  <div class="os-bar">
+    <div class="os-left">
+      <span class="os-clover">🍀</span>
+      <strong>CloverOS</strong>
+      <span class="os-pill">by Kiwi</span>
+    </div>
+    <div class="os-center">
+      <span>✿ Cozy Scrapbook &amp; Code Workspace ✿</span>
+    </div>
+    <div class="os-right">
+      <button id="themeToggle" class="mini-pill-btn" title="Switch Theme">🎨 Cozy / Acubi</button>
+      <span id="liveClock" class="os-clock">12:00 PM</span>
+    </div>
+  </div>
+
+  <!-- MAIN DESK WORKSPACE -->
+  <main class="desk-grid">
+
+    <!-- LEFT COLUMN: STICKY PROFILE + MINI IPOD -->
+    <aside class="desk-left">
+      <!-- Pinned Sticky Note Bio -->
+      <div class="sticky-note yellow-note">
+        <div class="pin">📌</div>
+        <div class="note-header">
+          <span class="tag-badge">OPEN FOR ORDERS</span>
+          <span class="turnaround-tag">48h Turnaround</span>
+        </div>
+        <h1>Clover Creative</h1>
+        <p class="bio-text">
+          Hi! I'm <strong>Kiwi</strong> — a digital designer &amp; coder blending cozy scrapbook aesthetics with clean code.
+        </p>
+        <div class="skill-stickers">
+          <span>🎨 Collages</span>
+          <span>🎬 Thumbnails</span>
+          <span>💻 HTML/JS</span>
+          <span>🐍 Python</span>
+          <span>☕ Java</span>
+        </div>
+        <div class="note-footer">
+          <a href="#order-tab" class="sticker-btn" onclick="switchTab('contact')">💌 Send an Order</a>
+        </div>
+      </div>
+
+      <!-- Interactive Mini iPod Widget (Inspired by your Pinterest!) -->
+      <div class="ipod-widget">
+        <div class="ipod-screen">
+          <div class="ipod-top">
+            <span>▶ NOW PLAYING</span>
+            <span>🔋</span>
+          </div>
+          <div class="ipod-track" id="trackTitle">matcha &amp; lo-fi beats 🍵</div>
+          <div class="ipod-artist" id="trackArtist">Clover Studio Radio</div>
+          <div class="ipod-bar"><div class="ipod-progress" id="ipodProgress"></div></div>
+        </div>
+        <div class="ipod-wheel">
+          <button class="wheel-btn top" id="themeWheelBtn" title="Toggle Monochrome Theme">THEME</button>
+          <button class="wheel-btn left" id="prevTrack">⏮</button>
+          <button class="wheel-btn right" id="nextTrack">⏭</button>
+          <button class="wheel-btn bottom" id="playPauseBtn">⏯</button>
+          <div class="wheel-center" id="centerBtn">✿</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: INTERACTIVE SCRAPBOOK BINDER -->
+    <section class="binder-wrapper">
+      <!-- Binder Folder Tabs -->
+      <div class="binder-tabs">
+        <button class="tab-btn active" data-tab="gallery">📸 Polaroid Gallery</button>
+        <button class="tab-btn" data-tab="menu">🧾 Cafe Price Menu</button>
+        <button class="tab-btn" data-tab="steps">📌 How It Works</button>
+        <button class="tab-btn" data-tab="contact">💌 Contact Card</button>
+      </div>
+
+      <!-- Binder Paper Page -->
+      <div class="binder-page">
+
+        <!-- TAB 1: POLAROID GALLERY -->
+        <div class="tab-panel active" id="tab-gallery">
+          <div class="panel-top">
+            <div>
+              <h2>My Collage &amp; Design Scrapbook</h2>
+              <p>Click any Polaroid to inspect it full-screen.</p>
+            </div>
+            <div class="mini-filters">
+              <button class="filter-chip active" data-filter="all">All</button>
+              <button class="filter-chip" data-filter="collage">Collages</button>
+              <button class="filter-chip" data-filter="design">Thumbnails &amp; Code</button>
+            </div>
+          </div>
+
+          <div class="polaroid-grid">
+            <div class="polaroid tilt-left" data-cat="collage">
+              <div class="washi-strip pink"></div>
+              <img src="images/sage-collage.jpg" alt="Sage Green Matcha Collage" class="zoomable">
+              <div class="polaroid-caption">
+                <strong>Sage Green &amp; Matcha</strong>
+                <span>Desktop Wallpaper Collage</span>
+              </div>
+            </div>
+
+            <div class="polaroid tilt-right" data-cat="collage">
+              <div class="washi-strip sage"></div>
+              <img src="images/beige-collage.jpg" alt="Warm Latte Aesthetic Collage" class="zoomable">
+              <div class="polaroid-caption">
+                <strong>Warm Latte &amp; Cream</strong>
+                <span>Aesthetic Desktop Collage</span>
+              </div>
+            </div>
+
+            <div class="polaroid tilt-right" data-cat="collage">
+              <div class="washi-strip blue"></div>
+              <img src="images/miffy-cozy.jpg" alt="Cozy Miffy Crochet Collage" class="zoomable">
+              <div class="polaroid-caption">
+                <strong>Cozy Miffy Cafe</strong>
+                <span>Custom Character Collage</span>
+              </div>
+            </div>
+
+            <div class="polaroid tilt-left" data-cat="collage">
+              <div class="washi-strip yellow"></div>
+              <img src="images/miffy-mono.jpg" alt="Acubi Monochrome Miffy Collage" class="zoomable">
+              <div class="polaroid-caption">
+                <strong>Acubi Monochrome Miffy</strong>
+                <span>B&amp;W Aesthetic Collage</span>
+              </div>
+            </div>
+
+            <div class="polaroid tilt-left" data-cat="design">
+              <div class="washi-strip pink"></div>
+              <div class="sample-slot">
+                <span>🎬</span>
+                <strong>YouTube Thumbnail Slot</strong>
+                <small>Drop images/thumb1.png here</small>
+              </div>
+              <div class="polaroid-caption">
+                <strong>Custom YouTube Thumbnail</strong>
+                <span>48h Turnaround • $5–$8</span>
+              </div>
+            </div>
+
+            <div class="polaroid tilt-right" data-cat="design">
+              <div class="washi-strip sage"></div>
+              <div class="sample-slot">
+                <span>💻</span>
+                <strong>Code / Bot Preview Slot</strong>
+                <small>Drop images/code1.png here</small>
+              </div>
+              <div class="polaroid-caption">
+                <strong>Custom Link-in-Bio / Bot</strong>
+                <span>HTML/JS &amp; Python • $15+</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CAFE RECEIPT PRICE MENU -->
+        <div class="tab-panel" id="tab-menu">
+          <div class="receipt-paper">
+            <div class="receipt-header">
+              <h3>🍀 CLOVER CREATIVE CAFE 🍀</h3>
+              <p>OFFICIAL COMMISSION MENU • 48H TURNAROUND</p>
+              <p class="dashed-line">----------------------------------------</p>
+            </div>
+
+            <div class="receipt-section">
+              <h4>🎨 GRAPHIC DESIGN</h4>
+              <div class="receipt-row">
+                <span>Custom Aesthetic Wallpaper (Phone/PC)</span>
+                <strong>$3 – $5</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Custom YouTube Thumbnail</span>
+                <strong>$5 – $8</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Discord / Social Media Banner</span>
+                <strong>$5.00</strong>
+              </div>
+            </div>
+
+            <p class="dashed-line">----------------------------------------</p>
+
+            <div class="receipt-section">
+              <h4>💻 CODING &amp; BOTS</h4>
+              <div class="receipt-row">
+                <span>Custom "Link-in-Bio" Page (HTML/CSS/JS)</span>
+                <strong>$15 – $25</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Custom Discord Bot (Python / JS)</span>
+                <strong>$15 – $30</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Python Script / Minecraft Plugin (Java)</span>
+                <strong>$15.00+</strong>
+              </div>
+            </div>
+
+            <p class="dashed-line">----------------------------------------</p>
+            <div class="receipt-footer">
+              <p>★ WATERMARKED PREVIEW BEFORE PAYMENT ★</p>
+              <p>THANK YOU FOR SUPPORTING KIWI!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: HOW IT WORKS (PINNED NOTES) -->
+        <div class="tab-panel" id="tab-steps">
+          <h2>How Commissions Work</h2>
+          <p class="sub-note">Safe, simple, and delivered within 48 hours.</p>
+          <div class="notes-board">
+            <div class="board-note pink-note">
+              <span class="step-badge">STEP 01</span>
+              <h3>Send Your Idea</h3>
+              <p>DM or email me with your collage theme, YouTube video title, or coding features you want built.</p>
+            </div>
+            <div class="board-note sage-note">
+              <span class="step-badge">STEP 02</span>
+              <h3>Preview First</h3>
+              <p>I’ll send a watermarked sample (for designs) or a live video demo (for code) so you can request tweaks.</p>
+            </div>
+            <div class="board-note blue-note">
+              <span class="step-badge">STEP 03</span>
+              <h3>Clean Delivery</h3>
+              <p>Once payment is confirmed, you get the unwatermarked HD files or full source code right away!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CONTACT CARD -->
+        <div class="tab-panel" id="tab-contact">
+          <h2>Message Kiwi 💌</h2>
+          <p class="sub-note">Click any sticker button below to copy my handle!</p>
+          <div class="contact-stickers">
+            <div class="contact-box">
+              <span class="c-icon">📧</span>
+              <div>
+                <strong>Business Email</strong>
+                <p>clovercreativedesigns@gmail.com</p>
+              </div>
+              <button class="copy-btn" data-copy="clovercreativedesigns@gmail.com">Copy</button>
+            </div>
+
+            <div class="contact-box">
+              <span class="c-icon">💬</span>
+              <div>
+                <strong>Discord</strong>
+                <p>YourDiscordUsername</p>
+              </div>
+              <button class="copy-btn" data-copy="YourDiscordUsername">Copy</button>
+            </div>
+
+            <div class="contact-box">
+              <span class="c-icon">🟠</span>
+              <div>
+                <strong>Reddit</strong>
+                <p>u/YourRedditUsername</p>
+              </div>
+              <button class="copy-btn" data-copy="u/YourRedditUsername">Copy</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox">
+    <span class="close-btn" id="closeLightbox">&times;</span>
+    <img id="lightboxImg" src="" alt="Full preview">
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">Copied!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
